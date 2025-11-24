@@ -1,0 +1,26 @@
+﻿:root {
+    --color1: #E4E9F2;
+    --color2: #8C7549;
+    --color3: #D9CDBF;
+    --color4: #BFB4AA;
+    --color5: #403B39;
+}
+
+body {
+    font-family: system-ui;
+    margin: 0;
+}
+
+header {
+    background-color: var(--color3);
+    font-weight: 600;
+    padding: 6px;
+    text-align: center;
+}
+
+.bm {
+    background-color: var(--color1);
+    border-radius: 6px;
+    margin: 6px;
+    padding: 6px;
+}
