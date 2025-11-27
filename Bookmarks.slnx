@@ -1,3 +1,4 @@
 <Solution>
-  <Project Path="Bookmarks.csproj" />
+  <Project Path="Bookmarks/Bookmarks.csproj" />
+  <Project Path="Bookmarks.Test/Bookmarks.Test.csproj" />
 </Solution>
