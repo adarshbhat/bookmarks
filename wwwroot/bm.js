@@ -20,6 +20,11 @@ function build_bm_row(rowdata, tmpl) {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+        // X button closes modal
+        const closeBtn = document.getElementById('close-modal-btn');
+        if (closeBtn) {
+            closeBtn.addEventListener('click', closeModal);
+        }
     onload();
 
     // Modal logic
@@ -27,6 +32,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const modal = document.getElementById('add-modal');
     const backdrop = document.getElementById('modal-backdrop');
     const linkInput = document.getElementById('link-input');
+    const addForm = document.getElementById('add-form');
 
     function openModal() {
         backdrop.hidden = false;
@@ -42,4 +48,21 @@ document.addEventListener('DOMContentLoaded', () => {
     fab.addEventListener('click', openModal);
     backdrop.addEventListener('click', closeModal);
     modal.addEventListener('close', closeModal);
+
+    addForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const link = linkInput.value.trim();
+        if (!link) return;
+        try {
+            await fetch('api/bookmarks', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ link, isRead: false })
+            });
+            await onload();
+            closeModal();
+        } catch (err) {
+            alert('Failed to add bookmark.');
+        }
+    });
 });

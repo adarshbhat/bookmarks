@@ -20,8 +20,11 @@
     </button>
     <div id="modal-backdrop" class="modal-backdrop" hidden></div>
     <dialog id="add-modal">
-        <form method="dialog" id="add-form">
-            <h2>Add Bookmark</h2>
+        <form id="add-form">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:1em;">
+                <h2 style="margin:0;">Add Bookmark</h2>
+                <button type="button" id="close-modal-btn" aria-label="Close" style="background:none;border:none;font-size:1.5em;line-height:1;cursor:pointer;padding:0 0.2em;">&times;</button>
+            </div>
             <label for="link-input">Link</label>
             <input id="link-input" name="link" type="url" placeholder="https://example.com" required style="width:100%" />
             <menu>

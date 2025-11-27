@@ -23,6 +23,12 @@ app.MapGet("/api/bookmarks", async (BookmarksDbContext db) =>
 // POST a new bookmark
 app.MapPost("/api/bookmarks", async (Bookmark bookmark, BookmarksDbContext db) =>
 {
+    if (string.IsNullOrWhiteSpace(bookmark.Link) ||
+        !(bookmark.Link.StartsWith("http://", StringComparison.OrdinalIgnoreCase) ||
+          bookmark.Link.StartsWith("https://", StringComparison.OrdinalIgnoreCase)))
+    {
+        return Results.BadRequest("Link must start with http:// or https://");
+    }
     db.Bookmarks.Add(bookmark);
     await db.SaveChangesAsync();
     return Results.Created($"/api/bookmarks/{bookmark.Id}", bookmark);
