@@ -1,3 +1,21 @@
+# Database Setup (EF Core)
+
+Before running the project for the first time, you must create the database and apply migrations:
+
+1. Install the EF Core CLI tools (if not already installed):
+   ```sh
+   dotnet tool install --global dotnet-ef
+   ```
+2. Add the initial migration (if not already present):
+   ```sh
+   dotnet ef migrations add InitialCreate
+   ```
+3. Apply the migration to create the database:
+   ```sh
+   dotnet ef database update
+   ```
+
+These steps are required to create the `Bookmarks` table in the SQLite database before running the API.
 # Bookmarks
 
 Save web links shared by friends and family for viewing later.
