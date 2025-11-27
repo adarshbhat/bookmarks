@@ -43,6 +43,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const fab = document.getElementById('fab');
     const modal = document.getElementById('add-modal');
     const backdrop = document.getElementById('modal-backdrop');
+    const bmSheet = document.getElementById('bm-sheet');
+    const bmCancelBtn = document.getElementById('bm-cancel-btn');
     const linkInput = document.getElementById('link-input');
     const addForm = document.getElementById('add-form');
 
@@ -58,8 +60,58 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     fab.addEventListener('click', openModal);
-    backdrop.addEventListener('click', closeModal);
+    // Backdrop click: close whichever is open
+    backdrop.addEventListener('click', () => {
+        if (modal.open) {
+            closeModal();
+        }
+        if (bmSheet && bmSheet.classList.contains('open')) {
+            closeBmSheet();
+        }
+    });
     modal.addEventListener('close', closeModal);
+
+    // Bottom-sheet open/close (for now only dismiss is wired)
+    function openBmSheet() {
+        if (!bmSheet) return;
+        backdrop.hidden = false;
+        bmSheet.hidden = false;
+        // allow CSS transition
+        requestAnimationFrame(() => bmSheet.classList.add('open'));
+    }
+    function closeBmSheet() {
+        if (!bmSheet) return;
+        bmSheet.classList.remove('open');
+        // After transition, hide backdrop/sheet
+        const onTransitionEnd = () => {
+            bmSheet.hidden = true;
+            // if no other modal is open, hide backdrop
+            if (!modal.open) backdrop.hidden = true;
+            bmSheet.removeEventListener('transitionend', onTransitionEnd);
+        };
+        bmSheet.addEventListener('transitionend', onTransitionEnd);
+        // Fallback in case transitionend doesn't fire
+        setTimeout(() => {
+            bmSheet.hidden = true;
+            if (!modal.open) backdrop.hidden = true;
+        }, 300);
+    }
+
+    if (bmCancelBtn) {
+        bmCancelBtn.addEventListener('click', closeBmSheet);
+    }
+
+    // Intercept clicks on bookmark rows to open the sheet instead of navigating
+    const bmsContainer = document.getElementById('bms');
+    if (bmsContainer) {
+        bmsContainer.addEventListener('click', (e) => {
+            const anchor = e.target.closest('.bm');
+            if (anchor) {
+                e.preventDefault();
+                openBmSheet();
+            }
+        });
+    }
 
     addForm.addEventListener('submit', async (e) => {
         e.preventDefault();

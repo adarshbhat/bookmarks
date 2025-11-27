@@ -152,3 +152,73 @@ dialog#add-modal[open] {
 #save-btn:hover {
     background: #005bb5;
 }
+
+/* Bottom-sheet menu */
+#bm-sheet {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: #fff;
+    border-top-left-radius: 16px;
+    border-top-right-radius: 16px;
+    box-shadow: 0 -8px 24px rgba(0,0,0,0.2);
+    padding: 12px 12px calc(12px + env(safe-area-inset-bottom));
+    z-index: 1002;
+    transform: translateY(100%);
+    transition: transform 220ms ease-out;
+    max-width: 640px;
+    margin: 0 auto;
+}
+
+#bm-sheet.open {
+    transform: translateY(0);
+}
+
+#bm-sheet .handle {
+    width: 44px;
+    height: 5px;
+    background: #D0D3D9;
+    border-radius: 2.5px;
+    margin: 6px auto 12px auto;
+}
+
+#bm-sheet-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+}
+
+#bm-sheet-actions button,
+#bm-cancel-btn {
+    width: 100%;
+    padding: 12px;
+    font-size: 1em;
+    border-radius: 10px;
+    border: 1px solid #eee;
+    background: var(--color1);
+    color: var(--color5);
+    cursor: pointer;
+    transition: background 0.15s, transform 0.05s;
+}
+
+#bm-sheet-actions button:hover,
+#bm-cancel-btn:hover {
+    background: var(--color1-hover);
+}
+
+#bm-cancel-btn.cancel {
+    margin-top: 8px;
+    background: #fff;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0,0,0,0);
+    border: 0;
+}

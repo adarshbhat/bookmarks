@@ -32,6 +32,18 @@
             </menu>
         </form>
     </dialog>
+    <!-- Bottom-sheet menu for bookmark actions -->
+    <div id="bm-sheet" role="dialog" aria-modal="true" aria-labelledby="bm-sheet-title" hidden>
+        <div class="handle" aria-hidden="true"></div>
+        <h2 id="bm-sheet-title" class="visually-hidden">Bookmark actions</h2>
+        <div id="bm-sheet-actions">
+            <button id="bm-open-btn" type="button">Open link</button>
+            <button id="bm-mark-read-btn" type="button">Mark as Read</button>
+            <button id="bm-mark-unread-btn" type="button">Mark as Unread</button>
+            <button id="bm-delete-btn" type="button">Delete</button>
+        </div>
+        <button id="bm-cancel-btn" type="button" class="cancel">Cancel</button>
+    </div>
     <template id="bm-tmpl">
         <a class="bm" href target="_blank" title="">
             <span class="bm-dot" aria-hidden="true">
