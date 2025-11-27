@@ -24,6 +24,17 @@ header {
     border-radius: 6px;
     margin: 6px;
     padding: 6px;
+
+    display: flex;
+    align-items: center;
+    gap: 0.7em;
+}
+
+.bm-dot {
+    display: flex;
+    align-items: center;
+    margin-right: 0.2em;
+    font-size: 1.1em;
 }
 
 /* Floating Action Button (FAB) */
