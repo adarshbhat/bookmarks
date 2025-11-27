@@ -1,4 +1,17 @@
-# Database Setup (EF Core)
+
+These steps are required to create the `Bookmarks` table in the SQLite database before running the API.
+# Bookmarks
+
+Save web links shared by friends and family for viewing later.
+
+## Getting Started
+
+This is a simple web application built with .NET that allows you to save and manage bookmarks.
+
+### Prerequisites
+- .NET 10.0 SDK
+
+### Database Setup (EF Core)
 
 Before running the project for the first time, you must create the database and apply migrations:
 
@@ -14,18 +27,6 @@ Before running the project for the first time, you must create the database and 
    ```sh
    dotnet ef database update
    ```
-
-These steps are required to create the `Bookmarks` table in the SQLite database before running the API.
-# Bookmarks
-
-Save web links shared by friends and family for viewing later.
-
-## Getting Started
-
-This is a simple web application built with .NET that allows you to save and manage bookmarks.
-
-### Prerequisites
-- .NET 10.0 SDK
 
 ### Running the Application
 

@@ -11,6 +11,24 @@
     <main>
         <section id="bms">Loading&hellip;</section>
     </main>
+    <button id="fab" aria-label="Add Bookmark">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="14" cy="14" r="14" fill="#007AFF"/>
+            <rect x="13" y="7" width="2" height="14" rx="1" fill="white"/>
+            <rect x="7" y="13" width="14" height="2" rx="1" fill="white"/>
+        </svg>
+    </button>
+    <div id="modal-backdrop" class="modal-backdrop" hidden></div>
+    <dialog id="add-modal">
+        <form method="dialog" id="add-form">
+            <h2>Add Bookmark</h2>
+            <label for="link-input">Link</label>
+            <input id="link-input" name="link" type="url" placeholder="https://example.com" required style="width:100%" />
+            <menu>
+                <button type="submit" id="save-btn">Save</button>
+            </menu>
+        </form>
+    </dialog>
     <template id="bm-tmpl">
         <div class="bm">
             <a href target="_blank"></a>

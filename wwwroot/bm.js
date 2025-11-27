@@ -19,4 +19,27 @@ function build_bm_row(rowdata, tmpl) {
     return row
 }
 
-document.addEventListener('DOMContentLoaded', onload);
+document.addEventListener('DOMContentLoaded', () => {
+    onload();
+
+    // Modal logic
+    const fab = document.getElementById('fab');
+    const modal = document.getElementById('add-modal');
+    const backdrop = document.getElementById('modal-backdrop');
+    const linkInput = document.getElementById('link-input');
+
+    function openModal() {
+        backdrop.hidden = false;
+        modal.showModal();
+        linkInput.value = '';
+        linkInput.focus();
+    }
+    function closeModal() {
+        backdrop.hidden = true;
+        modal.close();
+    }
+
+    fab.addEventListener('click', openModal);
+    backdrop.addEventListener('click', closeModal);
+    modal.addEventListener('close', closeModal);
+});

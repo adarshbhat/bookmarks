@@ -6,7 +6,7 @@ This is a web application for saving and managing web links shared by friends an
 
 ## Technology Stack
 - **Backend**: C# with .NET 10.0
-- **Frontend**: HTML 5, Vanilla JavaScript
+- **Frontend**: HTML 5, Vanilla JavaScript, Basic CSS without frameworks
 - **Framework**: ASP.NET Core Minimal API
 - **ORM/Database**: Entity Framework Core 10.0 (EF Core) with SQLite (dev) and Azure SQL (prod)
 - **Migrations**: Database schema managed via EF Core migrations (`dotnet ef migrations add <Name>`, `dotnet ef database update`)
