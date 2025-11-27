@@ -144,9 +144,18 @@ document.addEventListener('DOMContentLoaded', () => {
     const deleteBtn = document.getElementById('bm-delete-btn');
 
     if (openBtn) {
-        openBtn.addEventListener('click', () => {
+        openBtn.addEventListener('click', async () => {
             if (currentBm?.link) {
                 window.open(currentBm.link, '_blank');
+                // If unread, mark as read
+                if (!currentBm.isRead) {
+                    try {
+                        await fetch(`api/bookmarks/${currentBm.id}/read?isRead=true`, { method: 'PATCH' });
+                        await onload();
+                    } catch (err) {
+                        // Optionally handle error, but don't block user
+                    }
+                }
                 closeBmSheet();
             }
         });
