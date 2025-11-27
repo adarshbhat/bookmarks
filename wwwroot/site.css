@@ -1,5 +1,6 @@
 ﻿:root {
     --color1: #E4E9F2;
+    --color1-hover: #F3F6FB; /* lightened */
     --color2: #8C7549;
     --color3: #D9CDBF;
     --color4: #BFB4AA;
@@ -20,14 +21,29 @@ header {
 }
 
 .bm {
+    display: flex;
+    align-items: center;
+    gap: 0.7em;
     background-color: var(--color1);
     border-radius: 6px;
     margin: 6px;
     padding: 6px;
+    text-decoration: none;
+    color: inherit;
+    box-sizing: border-box;
+}
 
-    display: flex;
-    align-items: center;
-    gap: 0.7em;
+.bm:visited { color: inherit; }
+.bm:hover { background-color: var(--color1-hover); }
+.bm:focus-visible { outline: 2px solid #007AFF; outline-offset: 2px; }
+
+/* Truncation for long URLs */
+.bm-text {
+    flex: 1;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .bm-dot {
@@ -88,7 +104,6 @@ dialog#add-modal {
     min-width: 320px;
     z-index: 1002;
     pointer-events: auto;
-}
 }
 
 dialog#add-modal[open] {

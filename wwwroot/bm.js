@@ -12,17 +12,23 @@ async function load_bms() {
 }
 
 function build_bm_row(rowdata, tmpl) {
-    const row = tmpl.content.cloneNode(true);
-    const a = row.querySelector('.bm > a');
-    a.setAttribute('href', rowdata.link);
-    a.textContent = rowdata.link;
-    // Set dot color based on isRead
-    const dot = row.querySelector('.bm-dot');
-    if (dot) {
-        dot.style.color = rowdata.isRead ? '#888' : '#1db954'; // gray for read, green for unread
-        dot.title = rowdata.isRead ? 'Read' : 'Unread';
+    const rowFrag = tmpl.content.cloneNode(true);
+    const anchor = rowFrag.querySelector('.bm');
+    if (anchor) {
+        anchor.href = rowdata.link;
+        anchor.title = rowdata.link;
+        const textSpan = rowFrag.querySelector('.bm-text');
+        if (textSpan) {
+            textSpan.textContent = rowdata.link;
+        }
+        // Set dot color based on isRead
+        const dot = rowFrag.querySelector('.bm-dot');
+        if (dot) {
+            dot.style.color = rowdata.isRead ? '#888' : '#1db954'; // gray for read, green for unread
+            dot.title = rowdata.isRead ? 'Read' : 'Unread';
+        }
     }
-    return row;
+    return rowFrag;
 }
 
 document.addEventListener('DOMContentLoaded', () => {
