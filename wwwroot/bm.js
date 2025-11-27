@@ -17,6 +17,10 @@ function build_bm_row(rowdata, tmpl) {
     if (anchor) {
         anchor.href = rowdata.link;
         anchor.title = rowdata.link;
+        // Store data for action sheet
+        anchor.dataset.id = rowdata.id;
+        anchor.dataset.link = rowdata.link;
+        anchor.dataset.isRead = String(rowdata.isRead);
         const textSpan = rowFrag.querySelector('.bm-text');
         if (textSpan) {
             textSpan.textContent = rowdata.link;
@@ -72,11 +76,31 @@ document.addEventListener('DOMContentLoaded', () => {
     modal.addEventListener('close', closeModal);
 
     // Bottom-sheet open/close (for now only dismiss is wired)
-    function openBmSheet() {
+    let currentBm = null;
+    function openBmSheet(anchor) {
         if (!bmSheet) return;
+        const openBtn = document.getElementById('bm-open-btn');
+        const markReadBtn = document.getElementById('bm-mark-read-btn');
+        const markUnreadBtn = document.getElementById('bm-mark-unread-btn');
+
+        // Capture current bookmark context
+        currentBm = {
+            id: anchor?.dataset.id,
+            link: anchor?.dataset.link,
+            isRead: anchor?.dataset.isRead === 'true'
+        };
+
+        // Toggle read/unread buttons visibility
+        if (currentBm?.isRead) {
+            if (markReadBtn) markReadBtn.style.display = 'none';
+            if (markUnreadBtn) markUnreadBtn.style.display = '';
+        } else {
+            if (markReadBtn) markReadBtn.style.display = '';
+            if (markUnreadBtn) markUnreadBtn.style.display = 'none';
+        }
+
         backdrop.hidden = false;
         bmSheet.hidden = false;
-        // allow CSS transition
         requestAnimationFrame(() => bmSheet.classList.add('open'));
     }
     function closeBmSheet() {
@@ -108,7 +132,52 @@ document.addEventListener('DOMContentLoaded', () => {
             const anchor = e.target.closest('.bm');
             if (anchor) {
                 e.preventDefault();
-                openBmSheet();
+                openBmSheet(anchor);
+            }
+        });
+    }
+
+    // Action buttons
+    const openBtn = document.getElementById('bm-open-btn');
+    const markReadBtn = document.getElementById('bm-mark-read-btn');
+    const markUnreadBtn = document.getElementById('bm-mark-unread-btn');
+    const deleteBtn = document.getElementById('bm-delete-btn');
+
+    if (openBtn) {
+        openBtn.addEventListener('click', () => {
+            if (currentBm?.link) {
+                window.open(currentBm.link, '_blank');
+                closeBmSheet();
+            }
+        });
+    }
+
+    async function toggleRead(isRead) {
+        if (!currentBm?.id) return;
+        try {
+            await fetch(`api/bookmarks/${currentBm.id}/read?isRead=${isRead}`, { method: 'PATCH' });
+            await onload();
+            closeBmSheet();
+        } catch (err) {
+            alert('Failed to update bookmark.');
+        }
+    }
+    if (markReadBtn) {
+        markReadBtn.addEventListener('click', () => toggleRead(true));
+    }
+    if (markUnreadBtn) {
+        markUnreadBtn.addEventListener('click', () => toggleRead(false));
+    }
+
+    if (deleteBtn) {
+        deleteBtn.addEventListener('click', async () => {
+            if (!currentBm?.id) return;
+            try {
+                await fetch(`api/bookmarks/${currentBm.id}`, { method: 'DELETE' });
+                await onload();
+                closeBmSheet();
+            } catch (err) {
+                alert('Failed to delete bookmark.');
             }
         });
     }

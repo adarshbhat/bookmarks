@@ -35,7 +35,7 @@ header {
 
 .bm:visited { color: inherit; }
 .bm:hover { background-color: var(--color1-hover); }
-.bm:focus-visible { outline: 2px solid #007AFF; outline-offset: 2px; }
+.bm:focus-visible { outline: 2px solid var(--color3); outline-offset: 2px; }
 
 /* Truncation for long URLs */
 .bm-text {
@@ -140,7 +140,7 @@ dialog#add-modal[open] {
 }
 
 #save-btn {
-    background: #007AFF;
+    background: var(--color3);
     color: #fff;
     border: none;
     border-radius: 6px;
@@ -150,7 +150,7 @@ dialog#add-modal[open] {
     transition: background 0.2s;
 }
 #save-btn:hover {
-    background: #005bb5;
+    background: var(--color4);
 }
 
 /* Bottom-sheet menu */
@@ -207,10 +207,28 @@ dialog#add-modal[open] {
     background: var(--color1-hover);
 }
 
-#bm-cancel-btn.cancel {
+#bm-sheet-actions #bm-cancel-btn.cancel {
     margin-top: 8px;
     background: #fff;
 }
+
+/* Primary and destructive styles */
+#bm-sheet-actions #bm-open-btn {
+    background: var(--color5);
+    color: #fff;
+    border: none;
+}
+
+#bm-sheet-actions #bm-open-btn:hover { 
+    background: var(--color4);
+}
+
+#bm-sheet-actions #bm-delete-btn {
+    background: #8B0000; /* dark red */
+    color: #fff;
+    border: none;
+}
+#bm-sheet-actions #bm-delete-btn:hover { background: #6e0000; }
 
 .visually-hidden {
     position: absolute;
